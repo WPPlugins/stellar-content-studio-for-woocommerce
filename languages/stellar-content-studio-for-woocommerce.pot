@@ -1,0 +1,1223 @@
+# Copyright (C) 2026 Stellar Media Labs
+# This file is distributed under the GPLv2 (or later) license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Stellar Content Studio for WooCommerce 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stellar-content-studio-for-woocommerce\n"
+"POT-Creation-Date: 2026-09-14 13:57+0000\n"
+"PO-Revision-Date: 2026-09-14 13:57+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: xgettext\n"
+"X-Domain: stellar-content-studio-for-woocommerce\n"
+
+#: stellar-content-studio-for-woocommerce.php:43
+#: stellar-content-studio-for-woocommerce.php:46
+#: stellar-content-studio-for-woocommerce.php:54
+msgid "Stellar Content Studio:"
+msgstr ""
+
+#: stellar-content-studio-for-woocommerce.php:43
+#: includes/class-ecgb-seo.php:121 includes/class-ecgb-admin.php:678
+msgid "WooCommerce is not active."
+msgstr ""
+
+#: stellar-content-studio-for-woocommerce.php:46
+msgid ""
+"No supported multilingual plugin (WPML, Polylang, or TranslatePress) is "
+"active — translations will not be created (English content will still be "
+"applied)."
+msgstr ""
+
+#: stellar-content-studio-for-woocommerce.php:50
+#, php-format
+msgid ""
+"%1$s detected — it translates pages dynamically rather than creating a "
+"separate product, so Stellar Content Studio applies the English content "
+"only. See Settings → Translation for how to get the %2$s version in front of "
+"shoppers."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:32
+msgid "SEO Tuning"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:51
+msgid "Thinking…"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:52 assets/admin.js:21
+msgid "Error"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:53
+msgid "Suggested — review & save"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:54
+msgid "Request failed"
+msgstr ""
+
+#. translators: 1: current item number, 2: total number of items
+#: includes/class-ecgb-seo.php:56
+#, php-format
+msgid "Suggesting %1$d/%2$d…"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:57
+msgid "Done. Review, then Save changes."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:58
+msgid "Saving…"
+msgstr ""
+
+#. translators: %d: number of products saved
+#: includes/class-ecgb-seo.php:60
+#, php-format
+msgid "%d product(s) saved."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:61
+msgid "Save failed"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:62
+msgid "Save request failed"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:118 includes/class-ecgb-seo.php:284
+#: includes/class-ecgb-seo.php:302 includes/class-ecgb-admin.php:654
+msgid "Permission denied."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:121 includes/class-ecgb-seo.php:165
+msgid "Stellar Content Studio — SEO Tuning"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:162
+msgid "AI (Pro)"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:162
+msgid "built-in (free)"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:169
+msgid ""
+"Bulk-edit the SEO title, meta description and focus keyword every product "
+"shows in Google (via Rank Math). <strong>Suggest</strong> only fills the "
+"boxes below for your review — nothing is written until you click "
+"<strong>Save changes</strong>."
+msgstr ""
+
+#. translators: %s: suggestion mode, "AI (Pro)" or "built-in (free)"
+#: includes/class-ecgb-seo.php:175
+#, php-format
+msgid "Suggestion mode: %s"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:177
+msgid ""
+"built-in suggestions are generated from each product's own description and "
+"category, no API cost."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:178 includes/class-ecgb-admin.php:144
+#: includes/class-ecgb-admin.php:303 includes/class-ecgb-admin.php:418
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:178
+msgid "to use AI-written suggestions instead."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:184
+msgid "Search products"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:186
+msgid "All categories"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:191
+msgid "Missing SEO only"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:192 includes/class-ecgb-admin.php:571
+msgid "Filter"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:196
+msgid "Suggest for all on this page"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:197
+msgid "Save changes"
+msgstr ""
+
+#. translators: %d: number of products found
+#: includes/class-ecgb-seo.php:204
+#, php-format
+msgid "%d product."
+msgid_plural "%d products."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: current page number, 2: total number of pages
+#: includes/class-ecgb-seo.php:207
+#, php-format
+msgid "Editing page %1$d of %2$d."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:210
+msgid ""
+"Changing the <em>Product name</em> updates the title shown on the product "
+"but does <strong>not</strong> change its URL."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:219 includes/class-ecgb-admin.php:583
+msgid "Product"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:220
+msgid "SEO fields"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:221 includes/class-ecgb-admin.php:586
+msgid "Actions"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:244 includes/class-ecgb-admin.php:160
+msgid "Product name"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:248
+msgid "SEO title"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:250
+msgid "Meta description"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:252 assets/admin.js:106 assets/admin.js:117
+msgid "Focus keyword"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:254
+msgid "Image alt text"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:254
+msgid "(no featured image)"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:258
+msgid "Suggest"
+msgstr ""
+
+#: includes/class-ecgb-seo.php:288
+msgid "Invalid product."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:291 includes/class-ecgb-polylang.php:36
+#: includes/class-ecgb-claude.php:31 includes/class-ecgb-translation.php:109
+msgid "Product not found."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:307
+msgid "No data."
+msgstr ""
+
+#: includes/class-ecgb-seo.php:448
+msgid "Could not read the AI response."
+msgstr ""
+
+#. translators: %s: language code, e.g. "ar"
+#: includes/class-ecgb-polylang.php:31 includes/class-ecgb-wpml.php:32
+#, php-format
+msgid ""
+"This product is already in the target language (%s). Run the generator from "
+"the default-language product."
+msgstr ""
+
+#. translators: %s: language code, e.g. "ar"
+#: includes/class-ecgb-polylang.php:42
+#, php-format
+msgid ""
+"Stellar Content Studio can only auto-create Polylang translations for simple "
+"products right now. Create the %s translation for this product manually "
+"first (Products list → \"+\" in the language column), then run the generator "
+"again — it will fill in the translation you already created instead of "
+"trying to make a new one."
+msgstr ""
+
+#. translators: %s: language code, e.g. "ar"
+#: includes/class-ecgb-polylang.php:59
+#, php-format
+msgid "Could not create the %s product."
+msgstr ""
+
+#: includes/class-ecgb-polylang.php:63
+msgid ""
+"Polylang language functions are unavailable — the product was created but "
+"not linked as a translation. Link it manually in Polylang."
+msgstr ""
+
+#: includes/class-ecgb-claude.php:100 includes/class-ecgb-backend.php:214
+msgid ""
+"No usable product images found (featured image or gallery). Add images first."
+msgstr ""
+
+#: includes/class-ecgb-claude.php:333
+msgid "Could not parse the model response as JSON. Try regenerating."
+msgstr ""
+
+#: includes/class-ecgb-backend.php:66 assets/admin.js:409
+msgid "Enter a license key."
+msgstr ""
+
+#: includes/class-ecgb-backend.php:142
+msgid ""
+"Could not connect to Stellar Content Studio. Please try again in a moment."
+msgstr ""
+
+#. translators: %s: underlying HTTP error message
+#: includes/class-ecgb-backend.php:192
+#, php-format
+msgid "Could not reach Stellar Content Studio: %s"
+msgstr ""
+
+#: includes/class-ecgb-backend.php:212
+msgid ""
+"You've used all your generations for this period. Upgrade your Stellar "
+"Content Studio plan, or wait for it to reset."
+msgstr ""
+
+#: includes/class-ecgb-backend.php:213
+msgid ""
+"Your Stellar Content Studio plan is not active. Check Settings → License."
+msgstr ""
+
+#: includes/class-ecgb-backend.php:215
+msgid "Too many requests right now — please wait a moment and try again."
+msgstr ""
+
+#: includes/class-ecgb-backend.php:216
+msgid "This license key could not be activated."
+msgstr ""
+
+#: includes/class-ecgb-backend.php:217
+msgid "This license key is not recognized yet. Please contact support."
+msgstr ""
+
+#. translators: %s: backend error code
+#: includes/class-ecgb-backend.php:221
+#, php-format
+msgid "Stellar Content Studio error: %s"
+msgstr ""
+
+#. translators: %s: underlying AI provider error message
+#: includes/class-ecgb-backend.php:227
+#, php-format
+msgid "AI error: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/class-ecgb-backend.php:231
+#, php-format
+msgid "Stellar Content Studio backend error (HTTP %d)."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:30
+msgid "Generate Descriptions"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:31
+msgid "Add Products"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:32
+msgid "Word Preferences"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:33
+msgid "Settings"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:109
+msgid "— Category (optional) —"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:114
+msgid "Stellar Content Studio — Add Products"
+msgstr ""
+
+#. translators: 1: opening/closing <strong>/<em> tags are literal HTML, 2: secondary language name
+#: includes/class-ecgb-admin.php:122
+#, php-format
+msgid ""
+"One row per new product: name + images from the media library (price and "
+"category optional). <strong>Create products &amp; write descriptions</"
+"strong> creates each product as a <em>draft</em>, attaches the images, and "
+"generates its description, short description, and SEO keyword in English "
+"&amp; %s. Then review and publish from the Generate Descriptions page."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:129
+msgid ""
+"One row per new product: name + images from the media library (price and "
+"category optional). <strong>Create products &amp; write descriptions</"
+"strong> creates each product as a <em>draft</em>, attaches the images, and "
+"generates its description, short description, and SEO keyword in English. "
+"Then review and publish from the Generate Descriptions page."
+msgstr ""
+
+#. translators: 1: generations remaining, 2: total monthly generation quota
+#: includes/class-ecgb-admin.php:140 includes/class-ecgb-admin.php:243
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:140 includes/class-ecgb-admin.php:243
+msgid "generations left this month"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:144
+msgid "Free plan:"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:144
+msgid ""
+"generation uses the featured image only (resized automatically to keep it "
+"fast and free)"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:144
+msgid "to also use gallery images for more accurate descriptions."
+msgstr ""
+
+#. translators: %s: plan name (e.g. Subscription, Credits)
+#: includes/class-ecgb-admin.php:150
+#, php-format
+msgid "%s plan:"
+msgstr ""
+
+#. translators: %d: total monthly generation quota
+#: includes/class-ecgb-admin.php:153 includes/class-ecgb-admin.php:252
+#, php-format
+msgid "of %d"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:153 includes/class-ecgb-admin.php:252
+msgid "generations remaining."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:161
+msgid "Featured image"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:162
+msgid "Gallery"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:162
+msgid "Pro"
+msgstr ""
+
+#. translators: %s: currency code
+#: includes/class-ecgb-admin.php:163
+#, php-format
+msgid "Price (%s)"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:164
+msgid "Category"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:165
+msgid "Status"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:173
+msgid "Add row"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:174
+msgid "Create products &amp; write descriptions"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:175
+msgid "Go to review queue →"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:181
+msgid "e.g. Layla Pleated Maxi Dress"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:183 includes/class-ecgb-admin.php:188
+msgid "Choose"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:192
+msgid "optional"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:195
+msgid "Remove row"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:220
+msgid "Stellar Content Studio — Settings"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:224
+msgid ""
+"These settings apply across both <strong>Generate Descriptions</strong> and "
+"<strong>SEO Tuning</strong>."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:231
+msgid "License"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:234
+msgid ""
+"Your license isn't currently active. If a subscription payment failed or was "
+"cancelled, renew or resubscribe from your Lemon Squeezy customer portal, "
+"then activate the key again below."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:239
+msgid "You're on the <strong>Free plan</strong>"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:246
+msgid ""
+"No API key needed — Stellar Content Studio's backend handles the AI "
+"connection for you."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:250
+msgid "Subscription plan active."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:250
+msgid "Credits plan active."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:252
+msgid "generations remaining this period."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:258
+msgid "Paste your Stellar Content Studio license key"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:259
+msgid "Activate"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:262
+msgid ""
+"Paste the license key from your Stellar Content Studio purchase confirmation "
+"email to unlock your paid plan."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:269
+msgid "Brand voice / context"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:272
+msgid "Sent with every generation. Describe the brand, tone, and audience."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:276
+msgid "Word preferences"
+msgstr ""
+
+#. translators: %s: URL to the Word Preferences settings page
+#: includes/class-ecgb-admin.php:283
+#, php-format
+msgid ""
+"Manage which words the AI should use (or avoid) in <a "
+"href=\"%s\"><strong>Stellar Content Studio &rarr; Word Preferences</strong></"
+"a> — a simple \"use this / instead of that\" editor, no need to write any "
+"text rules by hand."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:293
+msgid "Max images per product"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:297
+msgid ""
+"Featured image + gallery, in order. More images = better accuracy, higher "
+"cost per product."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:302
+msgid ""
+"Free plan: 1 photo per product, resized down before it's sent to keep "
+"generations fast and free."
+msgstr ""
+
+#. translators: %d: max number of photos on the Pro plan
+#: includes/class-ecgb-admin.php:304
+#, php-format
+msgid "to send up to %d full-size photos for more accurate results."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:311 assets/admin.js:99
+msgid "Translation"
+msgstr ""
+
+#. translators: %s: active translation plugin name, or a note that none is active
+#: includes/class-ecgb-admin.php:317
+#, php-format
+msgid ""
+"Every generation writes English <strong>and</strong> this language together "
+"— this is also what gets pushed into the translation (via %s) when you click "
+"Apply."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:320
+msgid "WPML, Polylang, or TranslatePress — none is currently active"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:333
+msgid ""
+"<strong>Single-language store:</strong> no multilingual plugin (WPML, "
+"Polylang, or TranslatePress) is active, so Stellar Content Studio generates "
+"and applies <strong>English content only</strong> — it doesn't spend on or "
+"ask you to review a translation that has nowhere to go. The Tone setting "
+"below still shapes that English content. Install and activate one of those "
+"three plugins to unlock the language/register options below."
+msgstr ""
+
+#. translators: 1 & 2: secondary language name (e.g. Arabic), repeated
+#: includes/class-ecgb-admin.php:351
+#, php-format
+msgid ""
+"<strong>TranslatePress works differently:</strong> it translates your "
+"existing product page on the fly instead of creating a separate product, so "
+"Apply only writes the English content — there's no translated product for "
+"Stellar Content Studio to push the %1$s text into automatically. Either turn "
+"on TranslatePress's own <strong>Automatic Translation</strong> (Settings "
+"&rarr; Automatic Translation, needs a Google/DeepL key) so it translates the "
+"English content for you, or open the product in TranslatePress's "
+"<strong>Translate Page</strong> editor and paste in the %2$s text Stellar "
+"Content Studio generated in the Review screen."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:364
+msgid "Tone"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:366
+msgid "Formal — polished, professional retail copy"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:367
+msgid "Casual — friendly, conversational"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:368
+msgid "Applies to both English and the translated language."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:368
+msgid "Applies to the English content (no translation is active — see above)."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:373
+msgid "Translate into"
+msgstr ""
+
+#. translators: 1: example language codes, literal <code> tags, 2: resolved language name shown throughout the plugin
+#: includes/class-ecgb-admin.php:380
+#, php-format
+msgid ""
+"Language code as WPML/Polylang/TranslatePress defines it (e.g. <code>ar</"
+"code>, <code>fr</code>, <code>de</code>). Default <code>ar</code>. Shown as "
+"\"%s\" throughout the plugin."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:390
+msgid "Arabic style"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:392
+msgid "فصحى — Modern Standard Arabic"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:393
+msgid "عامية — Colloquial"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:394
+msgid ""
+"Only shown when translating into Arabic — most languages don't have this "
+"distinction."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:398
+msgid "Arabic dialect"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:401
+msgid "Egyptian"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:402
+msgid "Gulf (Khaleeji)"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:403
+msgid "Levantine"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:404
+msgid "Maghrebi (North African)"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:406
+msgid ""
+"Flavors word choice whether فصحى or عامية is selected. Default: Egyptian."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:411
+msgid "SEO Tuning — AI suggestions"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:414
+msgid "Use AI to write SEO Tuning suggestions (uses the API key above)"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:415
+msgid "Off = the free built-in suggestion mode (no API call) is used instead."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:417
+msgid "Use AI to write SEO Tuning suggestions"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:418
+msgid "Free plan uses built-in suggestions only (no API cost)."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:418
+msgid "to turn on AI-written SEO suggestions."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:451
+msgid "Stellar Content Studio — Word Preferences"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:455
+msgid ""
+"Tell the AI which word to use instead of which alternatives — for example, "
+"which Arabic word for \"skirt\" your shoppers actually search for. Applies "
+"to both <strong>Generate Descriptions</strong> and <strong>SEO Tuning</"
+"strong>'s AI suggestions. Leave empty for no preference."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:467
+msgid "Use this word / phrase"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:468
+msgid "Instead of (comma-separated if more than one)"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:474
+msgid "Add rule"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:476
+msgid "Other rules"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:477
+msgid ""
+"Anything that doesn't fit the \"use this instead of that\" shape — freeform, "
+"one rule per line, any language."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:478
+msgid "avoid the word \"cheap\" — say \"affordable\" instead"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:485
+msgid "e.g. جيبة"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:486
+msgid "e.g. سكيرت, جونلة"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:487
+msgid "Remove rule"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:535
+msgid "Stellar Content Studio — Generate Descriptions"
+msgstr ""
+
+#. translators: 1 & 2: secondary language name (e.g. Arabic), 3: active translation plugin name
+#: includes/class-ecgb-admin.php:542
+#, php-format
+msgid ""
+"This writes each product's <strong>long description, short description, and "
+"SEO focus keyword</strong> (Rank Math) — in English and %1$s — from its name "
+"and photos. Select products &rarr; <strong>Write Description</strong> &rarr; "
+"review &amp; edit the English and %2$s drafts &rarr; <strong>Apply</strong>. "
+"Applying saves the English content to the product, creates/updates the "
+"translation via %3$s, and sets the Rank Math focus keyword on both."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:555
+msgid ""
+"This writes each product's <strong>long description, short description, and "
+"SEO focus keyword</strong> (Rank Math) — in English only, since no "
+"multilingual plugin (WPML, Polylang, or TranslatePress) is active — from its "
+"name and photos. Select products &rarr; <strong>Write Description</strong> "
+"&rarr; review &amp; edit the draft &rarr; <strong>Apply</strong>. Applying "
+"saves the content to the product and sets the Rank Math focus keyword."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:565
+msgid "All products"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:566
+msgid "Missing long description"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:567 includes/class-ecgb-admin.php:609
+#: assets/admin.js:15 assets/admin.js:293
+msgid "Pending review"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:568 includes/class-ecgb-admin.php:608
+#: assets/admin.js:17
+msgid "Applied"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:570
+msgid "Search products…"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:573
+msgid "Write Descriptions for Selected"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:582
+msgid "Image"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:584
+msgid "Post status"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:585
+msgid "Content status"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:602
+msgid "Edit"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:603
+msgid "View"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:610
+msgid "No draft"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:614 assets/admin.js:36
+msgid "Rewrite Description"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:614
+msgid "Write Description"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:615
+msgid "Review"
+msgstr ""
+
+#: includes/class-ecgb-admin.php:622
+msgid "No products found for this filter."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:692
+msgid "Product name is required."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:698
+msgid "Choose at least one image (featured or gallery)."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:717
+msgid "WooCommerce could not create the product."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:761
+msgid "License activated."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:772
+msgid "No draft stored for this product."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:810 assets/admin.js:169
+msgid "Draft saved."
+msgstr ""
+
+#. translators: %s: secondary language name (e.g. Arabic)
+#: includes/class-ecgb-admin.php:826
+#, php-format
+msgid "Both English and %s long descriptions are required before applying."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:829
+msgid "An English long description is required before applying."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:846
+msgid "Applied & published (EN + translation)."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:846
+msgid "Applied to drafts (EN + translation)."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:849
+msgid ""
+"Applied & published (English only — no separate translated product was "
+"created; see Settings → Translation)."
+msgstr ""
+
+#: includes/class-ecgb-admin.php:850
+msgid ""
+"Applied to drafts (English only — no separate translated product was "
+"created; see Settings → Translation)."
+msgstr ""
+
+#. translators: %s: language code, e.g. "ar"
+#: includes/class-ecgb-wpml.php:41
+#, php-format
+msgid ""
+"WPML could not create the %s translation. Check that the language is active "
+"in WPML → Languages."
+msgstr ""
+
+#: includes/class-ecgb-translation.php:39
+msgid "Arabic"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:39 assets/admin.js:116
+msgid "English"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:39
+msgid "French"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:39
+msgid "German"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:40
+msgid "Spanish"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:40
+msgid "Italian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:40
+msgid "Portuguese"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:40
+msgid "Dutch"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:41
+msgid "Turkish"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:41
+msgid "Russian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:41
+msgid "Chinese"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:41
+msgid "Japanese"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:42
+msgid "Korean"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:42
+msgid "Hebrew"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:42
+msgid "Persian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:42
+msgid "Urdu"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:43
+msgid "Hindi"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:43
+msgid "Indonesian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:43
+msgid "Malay"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:43
+msgid "Thai"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:44
+msgid "Vietnamese"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:44
+msgid "Polish"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:44
+msgid "Swedish"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:44
+msgid "Danish"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:45
+msgid "Norwegian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:45
+msgid "Finnish"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:45
+msgid "Greek"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:45
+msgid "Czech"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:46
+msgid "Romanian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:46
+msgid "Hungarian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:46
+msgid "Ukrainian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:46
+msgid "Bulgarian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:47
+msgid "Serbian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:47
+msgid "Croatian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:47
+msgid "Slovak"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:47
+msgid "Albanian"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:48
+msgid "Pashto"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:48
+msgid "Kurdish"
+msgstr ""
+
+#: includes/class-ecgb-translation.php:48
+msgid "Sindhi"
+msgstr ""
+
+#: assets/admin.js:19 assets/admin.js:288
+msgid "Generating…"
+msgstr ""
+
+#: assets/admin.js:41
+msgid "Generation failed."
+msgstr ""
+
+#: assets/admin.js:46
+msgid "Request failed (timeout or network). Try again."
+msgstr ""
+
+#: assets/admin.js:60
+msgid "Select at least one product first."
+msgstr ""
+
+#. translators: 1: current item number, 2: total number of items
+#: assets/admin.js:70
+#, javascript-format
+msgid "Generating %1$d of %2$d…"
+msgstr ""
+
+#. translators: 1: number generated, 2: total selected
+#: assets/admin.js:75
+#, javascript-format
+msgid "Done — %1$d of %2$d generated."
+msgstr ""
+
+#: assets/admin.js:104
+msgid "Product title"
+msgstr ""
+
+#: assets/admin.js:108 assets/admin.js:119
+msgid "Short description"
+msgstr ""
+
+#: assets/admin.js:110 assets/admin.js:121
+msgid "Long description (HTML)"
+msgstr ""
+
+#: assets/admin.js:127
+msgid "Save draft"
+msgstr ""
+
+#: assets/admin.js:128
+msgid "Apply (keep current status)"
+msgstr ""
+
+#: assets/admin.js:129
+msgid "Apply &amp; publish"
+msgstr ""
+
+#: assets/admin.js:145
+msgid "Could not load draft."
+msgstr ""
+
+#: assets/admin.js:169
+msgid "Save failed."
+msgstr ""
+
+#: assets/admin.js:188
+msgid "Apply failed."
+msgstr ""
+
+#: assets/admin.js:192 assets/admin.js:305
+msgid "Request failed."
+msgstr ""
+
+#: assets/admin.js:206
+msgid ""
+"Gallery images are a Pro feature. Free plan uses the featured image only."
+msgstr ""
+
+#: assets/admin.js:229
+msgid "Select gallery images"
+msgstr ""
+
+#: assets/admin.js:229
+msgid "Select featured image"
+msgstr ""
+
+#: assets/admin.js:232
+msgid "Use selected"
+msgstr ""
+
+#: assets/admin.js:250
+msgid ""
+"Gallery images are a Pro feature. Upgrade to use more than one photo per "
+"product."
+msgstr ""
+
+#: assets/admin.js:271
+msgid "Creating…"
+msgstr ""
+
+#: assets/admin.js:282
+msgid "Create failed"
+msgstr ""
+
+#: assets/admin.js:293 assets/admin.js:298
+msgid "edit"
+msgstr ""
+
+#: assets/admin.js:298
+#, javascript-format
+msgid "Created (draft), generation failed: %s"
+msgstr ""
+
+#: assets/admin.js:298
+msgid "error"
+msgstr ""
+
+#: assets/admin.js:301
+msgid ""
+"Created (draft), generation timed out — regenerate from the Generator page."
+msgstr ""
+
+#: assets/admin.js:314
+msgid "Fill in at least one product name."
+msgstr ""
+
+#. translators: 1: current item number, 2: total number of items
+#: assets/admin.js:324
+#, javascript-format
+msgid "Processing %1$d of %2$d…"
+msgstr ""
+
+#: assets/admin.js:328
+msgid "Done."
+msgstr ""
+
+#: assets/admin.js:404
+msgid "Activating…"
+msgstr ""
+
+#: assets/admin.js:415
+msgid "Activated — reloading…"
+msgstr ""
+
+#: assets/admin.js:419
+msgid "Activation failed."
+msgstr ""
+
+#: assets/admin.js:423
+msgid "Connection error."
+msgstr ""
