@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Stellar Content Studio for WooCommerce
  * Description: Generates bilingual product descriptions, short descriptions and SEO focus keywords from product name and photos using AI, plus bulk SEO title/meta/alt-text tuning for every product. Review, amend, then apply via WPML, Polylang, or TranslatePress.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Stellar Media Labs
  * Author URI: https://stellarmedialabs.com
  * Requires at least: 6.0
@@ -15,7 +15,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'ECGB_VERSION', '2.0.0' );
+define( 'ECGB_VERSION', '2.0.1' );
 define( 'ECGB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ECGB_URL', plugin_dir_url( __FILE__ ) );
 
@@ -42,8 +42,15 @@ add_action( 'plugins_loaded', function () {
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			echo '<div class="notice notice-error"><p><strong>' . esc_html__( 'Stellar Content Studio:', 'stellar-content-studio-for-woocommerce' ) . '</strong> ' . esc_html__( 'WooCommerce is not active.', 'stellar-content-studio-for-woocommerce' ) . '</p></div>';
 		}
+
+		// The two notices below are informational (not a problem to fix), so
+		// only show them on the plugin's own screens — not sitewide on every
+		// admin page, which just reads as a scary, unrelated warning to a
+		// brand-new user who hasn't even tried the free feature yet.
+		if ( ! isset( $_GET['page'] ) || 0 !== strpos( (string) $_GET['page'], 'ecgb-' ) ) return;
+
 		if ( ! ECGB_Translation::is_active() ) {
-			echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Stellar Content Studio:', 'stellar-content-studio-for-woocommerce' ) . '</strong> ' . esc_html__( 'No supported multilingual plugin (WPML, Polylang, or TranslatePress) is active — translations will not be created (English content will still be applied).', 'stellar-content-studio-for-woocommerce' ) . '</p></div>';
+			echo '<div class="notice notice-info is-dismissible"><p><strong>' . esc_html__( 'Stellar Content Studio:', 'stellar-content-studio-for-woocommerce' ) . '</strong> ' . esc_html__( 'Descriptions are generated in English for now. Install WPML, Polylang, or TranslatePress any time if you also want an Arabic version created automatically.', 'stellar-content-studio-for-woocommerce' ) . '</p></div>';
 		} elseif ( ! ECGB_Translation::creates_translated_post() ) {
 			/* translators: 1: multilingual plugin name (WPML/Polylang/TranslatePress), 2: secondary language name */
 			$notice = sprintf(

@@ -1,4 +1,13 @@
 /* Stellar Content Studio — admin */
+
+/* The plugin's own UI text is English-only. On an Arabic/RTL wp-admin (the
+   plugin's actual target audience) that text would otherwise inherit the
+   page's RTL direction with no override, which right-aligns every paragraph
+   and reverses flex/grid ordering (steps, toolbar buttons, etc.) — confusing
+   even though the words themselves are still English. Force LTR for this
+   plugin's own screens only; everything else in wp-admin is untouched. */
+.ecgb-wrap { direction: ltr; text-align: left; }
+
 .ecgb-toolbar { display: flex; align-items: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
 .ecgb-toolbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .ecgb-progress { font-style: italic; color: #50575e; }
@@ -55,3 +64,34 @@
 .ecgb-thumbs { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: middle; margin-left: 6px; }
 .ecgb-thumbs img { width: 34px; height: 34px; object-fit: cover; border-radius: 3px; display: block; }
 .ecgb-add-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Welcome page */
+.ecgb-welcome-hero {
+	display: flex; align-items: center; gap: 20px;
+	background: linear-gradient(135deg, #4F46E5 0%, #9333EA 100%);
+	color: #fff; border-radius: 8px; padding: 32px 28px; margin: 18px 0 24px;
+}
+.ecgb-welcome-hero .dashicons { font-size: 46px; width: 46px; height: 46px; flex-shrink: 0; color: #fff; }
+.ecgb-welcome-hero .ecgb-welcome-title { color: #fff; margin: 0 0 6px; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.ecgb-welcome-hero p { color: rgba(255,255,255,.92); margin: 0; font-size: 14px; max-width: 580px; }
+/* The real page <h1> still needs to exist (see render_welcome()'s comment),
+   but the hero box above already carries the visual title, so keep it from
+   fighting for attention or adding extra vertical space. */
+.ecgb-welcome-page > h1:first-child { margin: 0 0 4px; font-size: 13px; font-weight: 400; color: #646970; text-transform: uppercase; letter-spacing: .04em; }
+
+.ecgb-welcome-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+@media (max-width: 900px) { .ecgb-welcome-steps { grid-template-columns: 1fr; } }
+.ecgb-welcome-step { background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 18px; }
+.ecgb-welcome-step .ecgb-step-num {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 26px; height: 26px; border-radius: 50%;
+	background: #4F46E5; color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 10px;
+}
+.ecgb-welcome-step h3 { margin: 0 0 6px; font-size: 14px; }
+.ecgb-welcome-step p { margin: 0; color: #50575e; font-size: 13px; }
+
+.ecgb-welcome-cta { margin: 14px 0 22px; }
+.ecgb-welcome-cta .button-hero { background: #4F46E5; border-color: #4338CA; color: #fff; }
+.ecgb-welcome-cta .button-hero:hover, .ecgb-welcome-cta .button-hero:focus { background: #4338CA; border-color: #4338CA; color: #fff; }
+
+.ecgb-welcome-links { display: flex; gap: 18px; flex-wrap: wrap; }

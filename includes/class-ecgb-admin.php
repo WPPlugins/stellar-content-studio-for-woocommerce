@@ -25,19 +25,20 @@ class ECGB_Admin {
 	public function menu() {
 		add_menu_page(
 			'Stellar Content Studio', 'Stellar Content Studio', self::CAP,
-			'ecgb-generator', array( $this, 'render_generator' ), 'dashicons-translation', 56
+			'ecgb-welcome', array( $this, 'render_welcome' ), 'dashicons-translation', 56
 		);
-		add_submenu_page( 'ecgb-generator', esc_html__( 'Generate Descriptions', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Generate Descriptions', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-generator', array( $this, 'render_generator' ) );
-		add_submenu_page( 'ecgb-generator', esc_html__( 'Add Products', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Add Products', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-add', array( $this, 'render_add' ) );
-		add_submenu_page( 'ecgb-generator', esc_html__( 'Word Preferences', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Word Preferences', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-word-prefs', array( $this, 'render_word_prefs' ) );
-		add_submenu_page( 'ecgb-generator', esc_html__( 'Settings', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Settings', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-settings', array( $this, 'render_settings' ) );
+		add_submenu_page( 'ecgb-welcome', esc_html__( 'Welcome', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Welcome', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-welcome', array( $this, 'render_welcome' ) );
+		add_submenu_page( 'ecgb-welcome', esc_html__( 'Generate Descriptions', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Generate Descriptions', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-generator', array( $this, 'render_generator' ) );
+		add_submenu_page( 'ecgb-welcome', esc_html__( 'Add Products', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Add Products', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-add', array( $this, 'render_add' ) );
+		add_submenu_page( 'ecgb-welcome', esc_html__( 'Word Preferences', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Word Preferences', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-word-prefs', array( $this, 'render_word_prefs' ) );
+		add_submenu_page( 'ecgb-welcome', esc_html__( 'Settings', 'stellar-content-studio-for-woocommerce' ), esc_html__( 'Settings', 'stellar-content-studio-for-woocommerce' ), self::CAP, 'ecgb-settings', array( $this, 'render_settings' ) );
 	}
 
 	/**
-	 * Jump straight to the main "Generate Descriptions" screen right after
-	 * activation, so the user lands somewhere useful instead of the plugins
-	 * list. Uses the standard transient-flag pattern (set on activation,
-	 * consumed here) rather than redirecting on every admin_init.
+	 * Jump straight to the new "Welcome" screen right after activation, so the
+	 * user lands somewhere useful (and visually onboarded) instead of the
+	 * plugins list. Uses the standard transient-flag pattern (set on
+	 * activation, consumed here) rather than redirecting on every admin_init.
 	 */
 	public function maybe_activation_redirect() {
 		if ( ! get_transient( 'ecgb_activation_redirect' ) ) return;
@@ -47,7 +48,7 @@ class ECGB_Admin {
 		if ( ! is_admin() || wp_doing_ajax() || ( isset( $_GET['activate-multi'] ) ) ) return;
 		if ( ! current_user_can( self::CAP ) ) return;
 
-		wp_safe_redirect( admin_url( 'admin.php?page=ecgb-generator' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=ecgb-welcome' ) );
 		exit;
 	}
 
@@ -67,13 +68,17 @@ class ECGB_Admin {
 		$is_add        = ( false !== strpos( $hook, 'ecgb-add' ) );
 		$is_settings   = ( false !== strpos( $hook, 'ecgb-settings' ) );
 		$is_word_prefs = ( false !== strpos( $hook, 'ecgb-word-prefs' ) );
-		if ( false === strpos( $hook, 'ecgb-generator' ) && ! $is_add && ! $is_settings && ! $is_word_prefs ) return;
+		$is_welcome    = ( false !== strpos( $hook, 'ecgb-welcome' ) );
+		if ( false === strpos( $hook, 'ecgb-generator' ) && ! $is_add && ! $is_settings && ! $is_word_prefs && ! $is_welcome ) return;
+
+		wp_enqueue_style( 'ecgb-admin', ECGB_URL . 'assets/admin.css', array(), ECGB_VERSION );
+
+		if ( $is_welcome ) return; // Static page, no AJAX — the stylesheet above is all it needs.
 
 		if ( $is_add ) {
 			wp_enqueue_media(); // Media library picker for featured/gallery selection.
 		}
 
-		wp_enqueue_style( 'ecgb-admin', ECGB_URL . 'assets/admin.css', array(), ECGB_VERSION );
 		wp_enqueue_script( 'ecgb-admin', ECGB_URL . 'assets/admin.js', array( 'jquery', 'wp-i18n' ), ECGB_VERSION, true );
 		// Lets admin.js's own wp.i18n.__() calls (status text, alerts, badges)
 		// pick up translations once this plugin is hosted on WordPress.org —
@@ -494,6 +499,82 @@ class ECGB_Admin {
 		<?php
 	}
 
+	/* -------------------------------- Welcome page -------------------------------- */
+
+	public function render_welcome() {
+		if ( ! current_user_can( self::CAP ) ) return;
+
+		$remaining = ECGB_License::remaining();
+		$quota     = ECGB_License::quota();
+		?>
+		<div class="wrap ecgb-wrap ecgb-welcome-page">
+			<?php
+			// A plain <h1> here (same convention as every other screen in this
+			// plugin) matters for more than consistency: other plugins' own admin
+			// notices (e.g. the Freemius SDK used by our RTL Layout Fixer plugin)
+			// locate the page's first heading via JS and insert themselves right
+			// after it. Without a real <h1>, that script fell back to the <h2>
+			// inside the hero box below and rendered its notice nested inside it.
+			?>
+			<h1><?php esc_html_e( 'Stellar Content Studio', 'stellar-content-studio-for-woocommerce' ); ?></h1>
+
+			<div class="ecgb-welcome-hero">
+				<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+				<div>
+					<p class="ecgb-welcome-title"><?php esc_html_e( 'Welcome! Let\'s generate your first AI product description.', 'stellar-content-studio-for-woocommerce' ); ?></p>
+					<p><?php esc_html_e( 'AI product descriptions and SEO content for your WooCommerce store — free, no AI API key, nothing to configure.', 'stellar-content-studio-for-woocommerce' ); ?></p>
+				</div>
+			</div>
+
+			<div class="ecgb-welcome-steps">
+				<div class="ecgb-welcome-step">
+					<span class="ecgb-step-num">1</span>
+					<h3><?php esc_html_e( 'Select products', 'stellar-content-studio-for-woocommerce' ); ?></h3>
+					<p><?php esc_html_e( 'Pick existing products on the Generate Descriptions page, or add new ones with just a name and a photo.', 'stellar-content-studio-for-woocommerce' ); ?></p>
+				</div>
+				<div class="ecgb-welcome-step">
+					<span class="ecgb-step-num">2</span>
+					<h3><?php esc_html_e( 'Write Description', 'stellar-content-studio-for-woocommerce' ); ?></h3>
+					<p><?php esc_html_e( 'One click generates the long description, short description, and an SEO focus keyword.', 'stellar-content-studio-for-woocommerce' ); ?></p>
+				</div>
+				<div class="ecgb-welcome-step">
+					<span class="ecgb-step-num">3</span>
+					<h3><?php esc_html_e( 'Review & Apply', 'stellar-content-studio-for-woocommerce' ); ?></h3>
+					<p><?php esc_html_e( 'Edit the draft if you like, then Apply to save it to the product.', 'stellar-content-studio-for-woocommerce' ); ?></p>
+				</div>
+			</div>
+
+			<?php if ( null !== $remaining && null !== $quota && ! ECGB_License::is_pro() ) : ?>
+				<p class="notice notice-info ecgb-plan-notice">
+					<strong>
+					<?php
+					/* translators: 1: generations remaining, 2: total monthly generation quota */
+					printf( esc_html__( '%1$s of %2$s', 'stellar-content-studio-for-woocommerce' ), (int) $remaining, (int) $quota );
+					?>
+					</strong>
+					<?php esc_html_e( 'free generations left this month.', 'stellar-content-studio-for-woocommerce' ); ?>
+				</p>
+			<?php else : ?>
+				<p class="notice notice-info ecgb-plan-notice">
+					<?php esc_html_e( 'Your free plan is ready to use right now — no sign-up, no API key.', 'stellar-content-studio-for-woocommerce' ); ?>
+				</p>
+			<?php endif; ?>
+
+			<p class="ecgb-welcome-cta">
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=ecgb-generator' ) ); ?>" class="button button-primary button-hero">
+					<?php esc_html_e( 'Get Started', 'stellar-content-studio-for-woocommerce' ); ?> &rarr;
+				</a>
+			</p>
+
+			<p class="ecgb-welcome-links">
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=ecgb-add' ) ); ?>"><?php esc_html_e( 'Add Products', 'stellar-content-studio-for-woocommerce' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=ecgb-word-prefs' ) ); ?>"><?php esc_html_e( 'Word Preferences', 'stellar-content-studio-for-woocommerce' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=ecgb-settings' ) ); ?>"><?php esc_html_e( 'Settings', 'stellar-content-studio-for-woocommerce' ); ?></a>
+			</p>
+		</div>
+		<?php
+	}
+
 	/* ------------------------------- Generator page ------------------------------- */
 
 	public function render_generator() {
@@ -533,6 +614,30 @@ class ECGB_Admin {
 		?>
 		<div class="wrap ecgb-wrap">
 			<h1><?php esc_html_e( 'Stellar Content Studio — Generate Descriptions', 'stellar-content-studio-for-woocommerce' ); ?></h1>
+
+			<?php
+			// Quota is only known once this site has registered with the backend,
+			// which only happens on its first real generation — so a brand-new
+			// site (exactly who needs this guidance most) will see $gen_remaining
+			// as null. The "Start here" line must not be hidden behind that; only
+			// the quota sentence at the end is conditional on knowing it.
+			$gen_remaining = ECGB_License::remaining();
+			$gen_quota     = ECGB_License::quota();
+			?>
+			<p class="notice notice-info ecgb-plan-notice">
+				<strong><?php esc_html_e( 'Start here:', 'stellar-content-studio-for-woocommerce' ); ?></strong>
+				<?php esc_html_e( 'tick one or more products in the table below, then click "Write Descriptions for Selected" — free, no setup or API key needed.', 'stellar-content-studio-for-woocommerce' ); ?>
+				<?php if ( ! ECGB_License::is_pro() && null !== $gen_remaining && null !== $gen_quota ) : ?>
+					<strong>
+					<?php
+					/* translators: 1: generations remaining, 2: total monthly generation quota */
+					printf( esc_html__( '%1$s of %2$s', 'stellar-content-studio-for-woocommerce' ), (int) $gen_remaining, (int) $gen_quota );
+					?>
+					</strong>
+					<?php esc_html_e( 'free generations left this month.', 'stellar-content-studio-for-woocommerce' ); ?>
+				<?php endif; ?>
+			</p>
+
 			<?php if ( $translates ) : ?>
 			<p class="description">
 				<?php
@@ -619,7 +724,17 @@ class ECGB_Admin {
 						<td colspan="6"><div class="ecgb-review-panel"></div></td>
 					</tr>
 				<?php endwhile; wp_reset_postdata(); else : ?>
-					<tr><td colspan="6"><?php esc_html_e( 'No products found for this filter.', 'stellar-content-studio-for-woocommerce' ); ?></td></tr>
+					<tr><td colspan="6">
+						<?php if ( 'all' === $filter && '' === $search ) : ?>
+							<p style="margin:1em 0;">
+								<?php esc_html_e( "You don't have any products yet.", 'stellar-content-studio-for-woocommerce' ); ?>
+								<a href="<?php echo esc_url( admin_url( 'admin.php?page=ecgb-add' ) ); ?>"><?php esc_html_e( 'Add your first product', 'stellar-content-studio-for-woocommerce' ); ?></a>
+								<?php esc_html_e( 'and Stellar Content Studio will write its description for you automatically.', 'stellar-content-studio-for-woocommerce' ); ?>
+							</p>
+						<?php else : ?>
+							<?php esc_html_e( 'No products found for this filter.', 'stellar-content-studio-for-woocommerce' ); ?>
+						<?php endif; ?>
+					</td></tr>
 				<?php endif; ?>
 				</tbody>
 			</table>

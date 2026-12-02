@@ -3,9 +3,9 @@ Contributors: ibrahimrlhaddad
 Donate link:
 Tags: woocommerce, product descriptions, seo, artificial intelligence, content generation
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,13 @@ Only the product name, type, and the photos you choose are sent to our backend t
 
 == Changelog ==
 
+= 2.0.1 =
+* New Welcome screen shown on first activation — a quick 3-step guide to get from install to your first AI-generated description.
+* Added a "Start here" quota/guidance notice on the Generate Descriptions screen, and a clearer message (with a direct link to Add Products) when your product table is empty.
+* Softened and scoped the multilingual-plugin admin notice so it only appears where it's actually relevant.
+* Plugin screens now force left-to-right layout for their (English-only) interface, even on right-to-left (e.g. Arabic) WordPress installs.
+* Confirmed compatible with WordPress 7.2.
+
 = 2.0.0 =
 * Renamed to Stellar Content Studio for WooCommerce throughout (plugin name, slug, and text domain).
 * SEO Tuning screen's admin script is now properly enqueued via wp_enqueue_script()/wp_localize_script() instead of an inline script block.
@@ -112,6 +119,9 @@ Only the product name, type, and the photos you choose are sent to our backend t
 * Free plan uses one resized photo per generation; Pro uses up to six full-size photos.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Adds a Welcome/onboarding screen and clearer in-plugin guidance to make first use easier, plus WordPress 7.2 compatibility. No settings or saved data affected.
 
 = 2.0.0 =
 Plugin renamed to Stellar Content Studio for WooCommerce. If you already have the previous "Bayan AI" build installed under a different slug, deactivate/remove it first, then install this one — your saved brand voice, tone, and word preferences are unaffected since they are stored under the same option names.
